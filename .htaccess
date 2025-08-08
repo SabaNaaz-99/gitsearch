@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Redirect /login to login.php
+RewriteRule ^login$ login.php [L]
+
+# Redirect /home to home.php
+RewriteRule ^home$ home.php [L]
+
+# Redirect root to login if not logged in, home if logged in
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/config.php -f
+RewriteRule ^$ login.php [L]
